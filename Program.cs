@@ -94,11 +94,16 @@ else
                     string? Firstappearence = Console.ReadLine();
                     //enter character date created
                     Console.WriteLine("enter character creation year");
-                    string? creationyear = Console.ReadLine();
+                    if (!UInt64.TryParse(Console.ReadLine(), out UInt64 creationyear))
+                    {
+                        logger.Error("you inputted string instead of numbers");
+                        break;
+                    }
+                    
 
                     // Console.WriteLine($"{Id}, {Name}, {Description}");
-                    // create file from data
-                    StreamWriter sw = new(file, true);
+                        // create file from data
+                        StreamWriter sw = new(file, true);
                     sw.WriteLine($"{Id},{Name},{Description}, {Speciesvar}, {Firstappearence}, {creationyear}");
                     sw.Close();
                     // add new character details to Lists
@@ -107,7 +112,7 @@ else
                     Descriptions.Add(Description);
                     Species.Add(Speciesvar);
                     FirstAppearences.Add(Firstappearence);
-                    YearCreated.Add(uint.Parse(creationyear));
+                    YearCreated.Add(creationyear);
                     // log transaction
                     logger.Info($"Character id {Id} added");
                 }
