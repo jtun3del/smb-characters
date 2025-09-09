@@ -97,24 +97,26 @@ else
                     if (!UInt64.TryParse(Console.ReadLine(), out UInt64 creationyear))
                     {
                         logger.Error("you inputted string instead of numbers");
-                        break;
+                        
                     }
-                    
+                    else
+                    {
 
-                    // Console.WriteLine($"{Id}, {Name}, {Description}");
+                        // Console.WriteLine($"{Id}, {Name}, {Description}");
                         // create file from data
                         StreamWriter sw = new(file, true);
-                    sw.WriteLine($"{Id},{Name},{Description}, {Speciesvar}, {Firstappearence}, {creationyear}");
-                    sw.Close();
-                    // add new character details to Lists
-                    Ids.Add(Id);
-                    Names.Add(Name);
-                    Descriptions.Add(Description);
-                    Species.Add(Speciesvar);
-                    FirstAppearences.Add(Firstappearence);
-                    YearCreated.Add(creationyear);
-                    // log transaction
-                    logger.Info($"Character id {Id} added");
+                        sw.WriteLine($"{Id},{Name},{Description}, {Speciesvar}, {Firstappearence}, {creationyear}");
+                        sw.Close();
+                        // add new character details to Lists
+                        Ids.Add(Id);
+                        Names.Add(Name);
+                        Descriptions.Add(Description);
+                        Species.Add(Speciesvar);
+                        FirstAppearences.Add(Firstappearence);
+                        YearCreated.Add(creationyear);
+                        // log transaction
+                        logger.Info($"Character id {Id} added");
+                    }
                 }
             } else {
                 logger.Error("You must enter a name");
