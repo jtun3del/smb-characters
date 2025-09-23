@@ -1,4 +1,6 @@
-﻿using NLog;
+﻿
+using NLog;
+
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
@@ -8,6 +10,9 @@ logger.Info("Program started");
 
 string file = "mario.csv";
 // make sure movie file exists
+
+// char class init
+
 if (!File.Exists(file))
 {
     logger.Error("File does not exist: {File}", file);
@@ -22,6 +27,7 @@ else
     List<string?> Species = [];
     List<string?> FirstAppearences = [];
     List<UInt64> YearCreated = [];
+    List<Character> characters = [];
     // to populate the lists with data, read from the data file
     try
     {
@@ -72,7 +78,8 @@ else
             // Add Character
             Console.WriteLine("Enter new character name: ");
             string? Name = Console.ReadLine();
-            if (!string.IsNullOrEmpty(Name)){
+            if (!string.IsNullOrEmpty(Name))
+            {
                 // check for duplicate name
                 List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
                 if (LowerCaseNames.Contains(Name.ToLower()))
@@ -97,7 +104,7 @@ else
                     if (!UInt64.TryParse(Console.ReadLine(), out UInt64 creationyear))
                     {
                         logger.Error("you inputted string instead of numbers");
-                        
+
                     }
                     else
                     {
@@ -118,7 +125,9 @@ else
                         logger.Info($"Character id {Id} added");
                     }
                 }
-            } else {
+            }
+            else
+            {
                 logger.Error("You must enter a name");
             }
         }
@@ -141,3 +150,17 @@ else
 }
 
 logger.Info("Program ended");
+class Character
+{
+    public UInt64 Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string Species { get; set; } = string.Empty;
+
+    public string FirstAppearence { get; set; } = string.Empty;
+    public UInt64 YearCreation { get; set; } 
+    public string Display()
+    {
+        return $"Id: {Id}\nName: {Name}\nDescription: {Description}\nSpecies: {Species}\nFirstAppearence: {FirstAppearence}\nYear created: {YearCreation}";
+    }
+}
